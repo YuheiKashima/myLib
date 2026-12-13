@@ -8,18 +8,25 @@
 	@copyright © Yuuhei Kashima, 2025. All right reserved.
 
 **/
-#ifndef _NODE_
-#define _NODE_
+
+module;
 
 #include <map>
+#include <atomic>
+#include <iterator>
+#include <memory>
+#include <mutex>
+#include <source_location>
+#include <thread>
 
-#include <ThreadPool/ThreadPool.h>
-#pragma comment(lib, "ThreadPool.lib")
+export module myLib.Node;
 
-#include <Future/Future.h>
-#pragma comment(lib, "Future.lib")
+export import myLib.ThreadPool;
+export import myLib.Future;
+import myLib.Logger;
+import myLib.myLibException;
 
-namespace myLib {
+export namespace myLib {
 	/**
 
 		@class   Node
@@ -264,4 +271,3 @@ namespace myLib {
 		std::map<std::weak_ptr<Node>, myLib::Promise<Arg>> m_ChildNodePromiseMap;
 	};
 }
-#endif // _NODE_

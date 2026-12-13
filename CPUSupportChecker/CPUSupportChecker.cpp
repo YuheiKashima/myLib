@@ -1,4 +1,10 @@
-#include "CPUSupportChecker.h"
+﻿module;
+
+#include <iostream>
+#include <sstream>
+#include <string>
+
+module myLib.CPUSupportChecker;
 
 using namespace myLib;
 using namespace std;

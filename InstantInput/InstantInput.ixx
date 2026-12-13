@@ -1,12 +1,13 @@
-#ifndef _INSTANTINPUT_
-#define _INSTANTINPUT_
+﻿module;
 
 #include <Windows.h>
 #include <WinUser.h>
 #include <iostream>
 #include <array>
 
-namespace myLib {
+export module myLib.InstantInput;
+
+export namespace myLib {
 	class InstantInput {
 	public:
 		InstantInput();
@@ -21,5 +22,3 @@ namespace myLib {
 		std::array<BYTE, 256> m_PrimaryKeyState, m_SecondryKeyState;
 	};
 }
-
-#endif // _INSTANTINPUT_

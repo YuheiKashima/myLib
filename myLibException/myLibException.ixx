@@ -8,17 +8,21 @@
 	@copyright © Yuhei Kashima, 2024. All right reserved.
 
 **/
-#ifndef _MYLIBEXCEPTION_
-#define _MYLIBEXCEPTION_
+
+module;
 
 #include <exception>
+#include <format>
+#include <source_location>
+#include <string>
 
-#include <Logger/Logger.h>
-#pragma comment(lib,"Logger.lib")
+export module myLib.myLibException;
+
+export import myLib.Logger;
 
 #ifdef _WIN32
 
-namespace myLib {
+export namespace myLib {
 	/**
 
 		@class   MyLibException
@@ -61,5 +65,4 @@ namespace myLib {
 		std::string m_what;
 	};
 };
-#endif
 #endif

@@ -1,5 +1,4 @@
-#ifndef _CPUSUPPORTCHECKER_
-#define _CPUSUPPORTCHECKER_
+﻿module;
 
 #include <array>
 #include <bitset>
@@ -8,8 +7,11 @@
 #include <string>
 #include <sstream>
 #include <vector>
+#include <cstring>
 
-namespace myLib {
+export module myLib.CPUSupportChecker;
+
+export namespace myLib {
 	class CPUSupportChecker
 	{
 		// forward declarations
@@ -192,4 +194,3 @@ namespace myLib {
 		};
 	};
 }
-#endif

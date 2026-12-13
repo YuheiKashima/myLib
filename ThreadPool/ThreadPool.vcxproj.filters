@@ -20,8 +20,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ThreadPool.h">
+    <ClCompile Include="ThreadPool.ixx">
       <Filter>ソース ファイル</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
 </Project>

@@ -104,6 +104,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../;$(BOOST_INCLUDEDIR)$(BOOST_INCLUDEDIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpplatest</LanguageStandard>
+      <ScanSourceForModuleDependencies>true</ScanSourceForModuleDependencies>
       <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <Link>
@@ -124,6 +125,7 @@
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>../;$(BOOST_INCLUDEDIR)$(BOOST_INCLUDEDIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpplatest</LanguageStandard>
+      <ScanSourceForModuleDependencies>true</ScanSourceForModuleDependencies>
       <LanguageStandard_C>stdclatest</LanguageStandard_C>
     </ClCompile>
     <Link>
@@ -135,10 +137,18 @@
     </Lib>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Future.h" />
+    <ClCompile Include="Future.ixx" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Future.cpp" />
+    <ProjectReference Include="..\myLibException\myLibException.vcxproj">
+      <Project>{f0592dc1-4642-4ddc-990a-a3d5061a8836}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Logger\Logger.vcxproj">
+      <Project>{27dff51d-c0d2-4839-81d3-81cd96392399}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\TimeStamp\TimeStamp.vcxproj">
+      <Project>{89d00b91-90bb-4d85-8800-421e1278ea25}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

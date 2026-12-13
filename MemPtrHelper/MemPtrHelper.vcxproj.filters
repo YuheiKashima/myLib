@@ -15,8 +15,8 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="MemPtrHelper.h">
+    <ClCompile Include="MemPtrHelper.ixx">
       <Filter>ソース ファイル</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
 </Project>
