@@ -1,4 +1,18 @@
-﻿#include "CPUPerfCounter.h"
+﻿module;
+
+#include <cmath>
+#include <iostream>
+#include <memory>
+#include <numeric>
+#include <sstream>
+#include <string>
+#include <vector>
+#include <boost/circular_buffer.hpp>
+#include <boost/timer/timer.hpp>
+
+module myLib.CPUPerfCounter;
+
+import myLib.MemPtrHelper;
 
 using namespace myLib;
 using namespace std;

@@ -1,4 +1,13 @@
-#include "TimeStamp.h"
+﻿module;
+
+#include <string>
+#include <chrono>
+#include <ctime>
+#include <sstream>
+#include <iomanip>
+#include <format>
+
+module myLib.TimeStamp;
 
 using namespace myLib;
 using namespace std;

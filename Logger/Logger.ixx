@@ -9,8 +9,7 @@
 
 **/
 
-#ifndef _LOG_
-#define _LOG_
+module;
 
 #include <filesystem>
 #include <fstream>
@@ -21,11 +20,15 @@
 #include <format>
 #include <mutex>
 #include <map>
+#include <cstdint>
+#include <sstream>
+#include <stdexcept>
 
-#include <TimeStamp/TimeStamp.h>
-#pragma comment(lib,"TimeStamp.lib")
+export module myLib.Logger;
 
-namespace myLib {
+import myLib.TimeStamp;
+
+export namespace myLib {
 	/**
 
 		@class   Log
@@ -229,5 +232,3 @@ namespace myLib {
 		static std::recursive_mutex ms_LogMutex;
 	};
 }
-
-#endif

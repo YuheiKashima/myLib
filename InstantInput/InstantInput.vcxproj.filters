@@ -20,8 +20,8 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="InstantInput.h">
+    <ClCompile Include="InstantInput.ixx">
       <Filter>ソース ファイル</Filter>
-    </ClInclude>
+    </ClCompile>
   </ItemGroup>
 </Project>

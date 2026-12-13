@@ -1,4 +1,20 @@
-#include "ThreadPool.h"
+ï»¿module;
+
+#include <atomic>
+#include <condition_variable>
+#include <cstdint>
+#include <deque>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <optional>
+#include <sstream>
+#include <string>
+#include <thread>
+
+module myLib.ThreadPool;
+
+import myLib.Logger;
 
 using namespace myLib;
 using namespace std;
@@ -23,9 +39,9 @@ ThreadPool::~ThreadPool() {
 }
 
 /**
-	@brief ƒXƒŒƒbƒhƒv[ƒ‹‚Ì‰Šú‰»
-	@param _orderthreads - ƒXƒŒƒbƒhƒv[ƒ‹‚É“o˜^‚·‚éƒXƒŒƒbƒh”
-	@details ƒXƒŒƒbƒh”‚ªw’è‚³‚ê‚Ä‚¢‚È‚¢ê‡‚ÍƒfƒtƒHƒ‹ƒg’l‚ğg—p‚·‚é
+	@brief ã‚¹ãƒ¬ãƒƒãƒ‰ãƒ—ãƒ¼ãƒ«ã®åˆæœŸåŒ–
+	@param _orderthreads - ã‚¹ãƒ¬ãƒƒãƒ‰ãƒ—ãƒ¼ãƒ«ã«ç™»éŒ²ã™ã‚‹ã‚¹ãƒ¬ãƒƒãƒ‰æ•°
+	@details ã‚¹ãƒ¬ãƒƒãƒ‰æ•°ãŒæŒ‡å®šã•ã‚Œã¦ã„ãªã„å ´åˆã¯ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆå€¤ã‚’ä½¿ç”¨ã™ã‚‹
 **/
 void ThreadPool::Initalize(size_t _orderthreads) {
 	if (!ms_Threads.empty())
@@ -43,8 +59,8 @@ void ThreadPool::Initalize(size_t _orderthreads) {
 }
 
 /**
-	@brief ƒXƒŒƒbƒhŒQ‚ÌƒAƒCƒhƒ‹ó‘Ô‚ğ‰ğœ‚·‚é
-	@details ƒAƒCƒhƒ‹ó‘Ô‰ğœ‚ÌƒI[ƒ_[‚ğ”ò‚Î‚·‚¾‚¯‚ÅA‰ğœğŒ‚ª®‚Á‚Ä‚¢‚È‚¯‚ê‚ÎÄ“xƒAƒCƒhƒ‹ó‘Ô‚É‚È‚é
+	@brief ã‚¹ãƒ¬ãƒƒãƒ‰ç¾¤ã®ã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹ã‚’è§£é™¤ã™ã‚‹
+	@details ã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹è§£é™¤ã®ã‚ªãƒ¼ãƒ€ãƒ¼ã‚’é£›ã°ã™ã ã‘ã§ã€è§£é™¤æ¡ä»¶ãŒæ•´ã£ã¦ã„ãªã‘ã‚Œã°å†åº¦ã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹ã«ãªã‚‹
 **/
 void ThreadPool::WakeUp() {
 	if (ms_isTermination || ms_Threads.empty())
@@ -56,7 +72,7 @@ void ThreadPool::WakeUp() {
 }
 
 /**
-	@brief ƒXƒŒƒbƒhŒQ‚ÌƒAƒCƒhƒ‹ó‘Ô‚ğ‘Ò‚Â
+	@brief ã‚¹ãƒ¬ãƒƒãƒ‰ç¾¤ã®ã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹ã‚’å¾…ã¤
 **/
 void ThreadPool::WaitForIdle() {
 	if (ms_isTermination || ms_Threads.empty())
@@ -72,7 +88,7 @@ void ThreadPool::WaitForIdle() {
 }
 
 /**
-	@brief ƒXƒŒƒbƒhƒv[ƒ‹‰ğ•ú
+	@brief ã‚¹ãƒ¬ãƒƒãƒ‰ãƒ—ãƒ¼ãƒ«è§£æ”¾
 **/
 void ThreadPool::Termination() {
 	if (ms_isTermination || ms_Threads.empty())
@@ -118,9 +134,9 @@ std::string ThreadPool::GetThreadsState() {
 
 #ifdef _DEBUG
 /**
-	@brief ƒ^ƒXƒN“o˜^ ¦ƒfƒoƒbƒO‹@”\
-	@param d_orderThreadIdx - “o˜^‚·‚éƒXƒŒƒbƒh‚ÌƒCƒ“ƒfƒbƒNƒXi”ÍˆÍŠO‚Ìê‡‚Í’Êí‚Ìƒ^ƒXƒN“o˜^ƒƒ\ƒbƒh‚Ö“]‘—j
-	@param _wakeupImmediately - ƒ^ƒXƒN“o˜^Œã‚ÉƒXƒŒƒbƒh‚ğ‹N‚±‚·‚©‚Ç‚¤‚©
+	@brief ã‚¿ã‚¹ã‚¯ç™»éŒ² â€»ãƒ‡ãƒãƒƒã‚°æ©Ÿèƒ½
+	@param d_orderThreadIdx - ç™»éŒ²ã™ã‚‹ã‚¹ãƒ¬ãƒƒãƒ‰ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ï¼ˆç¯„å›²å¤–ã®å ´åˆã¯é€šå¸¸ã®ã‚¿ã‚¹ã‚¯ç™»éŒ²ãƒ¡ã‚½ãƒƒãƒ‰ã¸è»¢é€ï¼‰
+	@param _wakeupImmediately - ã‚¿ã‚¹ã‚¯ç™»éŒ²å¾Œã«ã‚¹ãƒ¬ãƒƒãƒ‰ã‚’èµ·ã“ã™ã‹ã©ã†ã‹
 **/
 void ThreadPool::RegisterTask(int32_t d_orderThreadIdx, bool _wakeupImmediately) {
 	if (ms_isTermination || ms_Threads.empty())
@@ -146,8 +162,8 @@ void ThreadPool::RegisterTask(int32_t d_orderThreadIdx, bool _wakeupImmediately)
 #endif // _DEBUG
 
 /**
-	@brief ƒ^ƒXƒN“o˜^
-	@param _wakeupImmidiately - ƒ^ƒXƒN“o˜^Œã‚ÉƒXƒŒƒbƒh‚ğ‹N‚±‚·‚©‚Ç‚¤‚©(ƒfƒtƒHƒ‹ƒgFtrue)
+	@brief ã‚¿ã‚¹ã‚¯ç™»éŒ²
+	@param _wakeupImmidiately - ã‚¿ã‚¹ã‚¯ç™»éŒ²å¾Œã«ã‚¹ãƒ¬ãƒƒãƒ‰ã‚’èµ·ã“ã™ã‹ã©ã†ã‹(ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆï¼štrue)
 **/
 void ThreadPool::RegisterTask(bool _wakeupImmidiately) {
 	if (ms_isTermination || ms_Threads.empty())
@@ -158,12 +174,12 @@ void ThreadPool::RegisterTask(bool _wakeupImmidiately) {
 
 		auto itr = ms_Threads.find(this_thread::get_id());
 		if (itr != ms_Threads.end()) {
-			//Ä‹AŒÄ‚Ño‚µ‚Ìê‡ƒ[ƒJƒ‹ƒLƒ…[‚É“o˜^
+			//å†å¸°å‘¼ã³å‡ºã—ã®å ´åˆãƒ­ãƒ¼ã‚«ãƒ«ã‚­ãƒ¥ãƒ¼ã«ç™»éŒ²
 			itr->second->RegisterTask(shared_from_this());
 			Logger::Logging(Logger::ELoggingLevel::LOGLV_DEBUG, "Recursive registration task [id: {} ] -> [id: {} ]", itr->first, itr->first);
 		}
 		else {
-			//Ä‹AŒÄ‚Ño‚µ‚Å‚È‚¢ê‡ƒOƒ[ƒoƒ‹ƒLƒ…[‚É“o˜^
+			//å†å¸°å‘¼ã³å‡ºã—ã§ãªã„å ´åˆã‚°ãƒ­ãƒ¼ãƒãƒ«ã‚­ãƒ¥ãƒ¼ã«ç™»éŒ²
 			ms_GlobalTaskQ.emplace_back(shared_from_this());
 			Logger::Logging(Logger::ELoggingLevel::LOGLV_DEBUG, "Registerd task : task -> [Global queue]");
 		}
@@ -210,7 +226,7 @@ std::optional<std::shared_ptr<ThreadPool>> ThreadPool::StealTaskFromOtherThread(
 		}
 	}
 
-	//‘Ò‹@’†ƒ^ƒXƒN‚ªÅ‚à‘½‚¢ƒXƒŒƒbƒh‚©‚çƒ^ƒXƒN‚ğ’Dæ
+	//å¾…æ©Ÿä¸­ã‚¿ã‚¹ã‚¯ãŒæœ€ã‚‚å¤šã„ã‚¹ãƒ¬ãƒƒãƒ‰ã‹ã‚‰ã‚¿ã‚¹ã‚¯ã‚’å¥ªå–
 	if (idx.has_value()) {
 		std::optional<std::shared_ptr<ThreadPool>> stealedTask = ms_Threads[idx.value()]->StealTask();
 		if (stealedTask) {
@@ -235,7 +251,7 @@ ThreadPool::inPoolThread::~inPoolThread() {
 }
 
 /**
-	@brief ƒXƒŒƒbƒh‚Ìƒ[ƒJƒ‹ƒLƒ…[‚Éƒ^ƒXƒN‚ğ“o˜^‚·‚é
+	@brief ã‚¹ãƒ¬ãƒƒãƒ‰ã®ãƒ­ãƒ¼ã‚«ãƒ«ã‚­ãƒ¥ãƒ¼ã«ã‚¿ã‚¹ã‚¯ã‚’ç™»éŒ²ã™ã‚‹
 	@param _task -
 **/
 void ThreadPool::inPoolThread::RegisterTask(std::shared_ptr<ThreadPool> _task) {
@@ -244,7 +260,7 @@ void ThreadPool::inPoolThread::RegisterTask(std::shared_ptr<ThreadPool> _task) {
 }
 
 /**
-	@brief ƒXƒŒƒbƒh‚ÌƒAƒCƒhƒ‹ó‘Ô‚ğ‰ğœ‚·‚é
+	@brief ã‚¹ãƒ¬ãƒƒãƒ‰ã®ã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹ã‚’è§£é™¤ã™ã‚‹
 **/
 void ThreadPool::inPoolThread::WakeUp() {
 	unique_lock<mutex> lock(m_Mutex);
@@ -252,7 +268,7 @@ void ThreadPool::inPoolThread::WakeUp() {
 }
 
 /**
-	@brief ƒXƒŒƒbƒh‚ÌƒAƒCƒhƒ‹ó‘Ô‚ğ‘Ò‚Â
+	@brief ã‚¹ãƒ¬ãƒƒãƒ‰ã®ã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹ã‚’å¾…ã¤
 **/
 void ThreadPool::inPoolThread::WaitForIdle() {
 	unique_lock<mutex> lock(m_Mutex);
@@ -260,8 +276,8 @@ void ThreadPool::inPoolThread::WaitForIdle() {
 }
 
 /**
-	@brief ƒXƒŒƒbƒh‚ÌI—¹ˆ—
-	@details ƒXƒŒƒbƒhI—¹ƒtƒ‰ƒO‚ğƒIƒ“‚É‚µAƒXƒŒƒbƒhI—¹‚ğ‘Ò‹@‚·‚é
+	@brief ã‚¹ãƒ¬ãƒƒãƒ‰ã®çµ‚äº†å‡¦ç†
+	@details ã‚¹ãƒ¬ãƒƒãƒ‰çµ‚äº†ãƒ•ãƒ©ã‚°ã‚’ã‚ªãƒ³ã«ã—ã€ã‚¹ãƒ¬ãƒƒãƒ‰çµ‚äº†ã‚’å¾…æ©Ÿã™ã‚‹
 **/
 void ThreadPool::inPoolThread::Termination() {
 	unique_lock<mutex> lock(m_Mutex);
@@ -270,7 +286,7 @@ void ThreadPool::inPoolThread::Termination() {
 }
 
 /**
-	@brief ‘Ò‹@’†ƒ^ƒXƒN‚ğƒ[ƒJƒ‹ƒLƒ…[‚©‚ç’Dæ‚·‚é
+	@brief å¾…æ©Ÿä¸­ã‚¿ã‚¹ã‚¯ã‚’ãƒ­ãƒ¼ã‚«ãƒ«ã‚­ãƒ¥ãƒ¼ã‹ã‚‰å¥ªå–ã™ã‚‹
 	@retval  -
 **/
 optional<shared_ptr<ThreadPool>> ThreadPool::inPoolThread::StealTask() {
@@ -287,15 +303,15 @@ optional<shared_ptr<ThreadPool>> ThreadPool::inPoolThread::StealTask() {
 }
 
 /**
-	@brief ƒ[ƒNƒXƒŒƒbƒh
+	@brief ãƒ¯ãƒ¼ã‚¯ã‚¹ãƒ¬ãƒƒãƒ‰
 **/
 void ThreadPool::inPoolThread::WorkFunc() {
 	auto GetorStealTask = [&]() -> optional<shared_ptr<ThreadPool>> {
 		optional<shared_ptr<ThreadPool>> task = nullopt;
-		//ƒ[ƒJƒ‹ƒLƒ…[‚ª‹ó‚È‚ç‘¼ƒXƒŒƒbƒh‚Ì‘Ò‹@’†‚Ìƒ^ƒXƒN‚ğ’Dæ
+		//ãƒ­ãƒ¼ã‚«ãƒ«ã‚­ãƒ¥ãƒ¼ãŒç©ºãªã‚‰ä»–ã‚¹ãƒ¬ãƒƒãƒ‰ã®å¾…æ©Ÿä¸­ã®ã‚¿ã‚¹ã‚¯ã‚’å¥ªå–
 		task = ThreadPool::StealTaskFromOtherThread();
 		if (!task.has_value())
-			//‘¼ƒXƒŒƒbƒh‚Ì‘Ò‹@’†ƒ^ƒXƒN‚ª‚È‚¢ê‡ƒOƒ[ƒoƒ‹ƒLƒ…[‚©‚çƒ^ƒXƒN‚ğæ“¾
+			//ä»–ã‚¹ãƒ¬ãƒƒãƒ‰ã®å¾…æ©Ÿä¸­ã‚¿ã‚¹ã‚¯ãŒãªã„å ´åˆã‚°ãƒ­ãƒ¼ãƒãƒ«ã‚­ãƒ¥ãƒ¼ã‹ã‚‰ã‚¿ã‚¹ã‚¯ã‚’å–å¾—
 			task = ThreadPool::GetTaskFromGrobalQueue();
 
 		return task;
@@ -308,24 +324,24 @@ void ThreadPool::inPoolThread::WorkFunc() {
 		{
 			unique_lock<mutex> lock(m_Mutex);
 			if (!m_LocalTaskQ.empty()) {
-				//ƒ[ƒJƒ‹ƒLƒ…[‚©‚çƒ^ƒXƒN‚ğæ“¾
+				//ãƒ­ãƒ¼ã‚«ãƒ«ã‚­ãƒ¥ãƒ¼ã‹ã‚‰ã‚¿ã‚¹ã‚¯ã‚’å–å¾—
 				mp_CurrentTask = m_LocalTaskQ.front();
 				m_LocalTaskQ.pop_front();
 			}
 		}
 
-		//ƒ[ƒJƒ‹ƒLƒ…[‚ª‹ó‚È‚ç‘¼ƒXƒŒƒbƒh‚©‚çƒ^ƒXƒN‚ğ’DæA‚Ü‚½‚ÍƒOƒ[ƒoƒ‹ƒLƒ…[‚©‚çƒ^ƒXƒN‚ğæ“¾
+		//ãƒ­ãƒ¼ã‚«ãƒ«ã‚­ãƒ¥ãƒ¼ãŒç©ºãªã‚‰ä»–ã‚¹ãƒ¬ãƒƒãƒ‰ã‹ã‚‰ã‚¿ã‚¹ã‚¯ã‚’å¥ªå–ã€ã¾ãŸã¯ã‚°ãƒ­ãƒ¼ãƒãƒ«ã‚­ãƒ¥ãƒ¼ã‹ã‚‰ã‚¿ã‚¹ã‚¯ã‚’å–å¾—
 		if (!mp_CurrentTask.has_value()) {
 			mp_CurrentTask = GetorStealTask();
 		}
 
-		//ƒ^ƒXƒN‚ªæ“¾‚Å‚«‚È‚¯‚ê‚ÎƒAƒCƒhƒ‹ó‘Ô‚É‚·‚é
+		//ã‚¿ã‚¹ã‚¯ãŒå–å¾—ã§ããªã‘ã‚Œã°ã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹ã«ã™ã‚‹
 		if (!mp_CurrentTask.has_value()) {
 			unique_lock<mutex> lock(m_Mutex);
-			m_CondVariable.notify_all();// waitforidleŠÖ”‚Åwait‚µ‚Ä‚¢‚éˆ—‚É’Ê’m‚·‚é‚½‚ß‚Énotify_all‚ğŒÄ‚Ño‚·
+			m_CondVariable.notify_all();// waitforidleé–¢æ•°ã§waitã—ã¦ã„ã‚‹å‡¦ç†ã«é€šçŸ¥ã™ã‚‹ãŸã‚ã«notify_allã‚’å‘¼ã³å‡ºã™
 
 			m_CondVariable.wait(lock, [&]() {
-				// I—¹ƒtƒ‰ƒO—§‚Á‚Ä‚¢‚é‚È‚çwait‚ğ”²‚¯‚é
+				// çµ‚äº†ãƒ•ãƒ©ã‚°ç«‹ã£ã¦ã„ã‚‹ãªã‚‰waitã‚’æŠœã‘ã‚‹
 				if (m_isTermination) {
 					m_State = ThreadState::Terminated;
 					return true;
@@ -335,7 +351,7 @@ void ThreadPool::inPoolThread::WorkFunc() {
 				mp_CurrentTask = GetorStealTask();
 				lock.lock();
 
-				// ƒ^ƒXƒNæ“¾‚Å‚«‚ê‚Îwait‚ğ”²‚¯‚éA‚Å‚«‚È‚¯‚ê‚ÎÄ“xwait‚·‚é
+				// ã‚¿ã‚¹ã‚¯å–å¾—ã§ãã‚Œã°waitã‚’æŠœã‘ã‚‹ã€ã§ããªã‘ã‚Œã°å†åº¦waitã™ã‚‹
 				if (mp_CurrentTask.has_value()) {
 					m_State = ThreadState::Working;
 					return true;
@@ -349,11 +365,11 @@ void ThreadPool::inPoolThread::WorkFunc() {
 
 			if (m_isTermination) {
 				Logger::Logging(Logger::ELoggingLevel::LOGLV_DEBUG, "Terminated thread [id: {}]", this_thread::get_id());
-				break; // I—¹ƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚éê‡‚Íƒ‹[ƒv‚ğ”²‚¯‚é
+				break; // çµ‚äº†ãƒ•ãƒ©ã‚°ãŒç«‹ã£ã¦ã„ã‚‹å ´åˆã¯ãƒ«ãƒ¼ãƒ—ã‚’æŠœã‘ã‚‹
 			}
 		}
 
 		if (mp_CurrentTask.has_value())
-			mp_CurrentTask.value()->Execute(this_thread::get_id()); // ƒ^ƒXƒN‚ğÀs
+			mp_CurrentTask.value()->Execute(this_thread::get_id()); // ã‚¿ã‚¹ã‚¯ã‚’å®Ÿè¡Œ
 	}
 }
