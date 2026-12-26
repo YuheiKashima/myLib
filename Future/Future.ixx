@@ -8,8 +8,8 @@
 	@copyright © Yuuhei Kashima, 2025. All right reserved.
 
 **/
-#ifndef _FUTURE_
-#define _FUTURE_
+
+module;
 
 #include <mutex>
 #include <condition_variable>
@@ -17,11 +17,13 @@
 #include <tuple>
 #include <atomic>
 #include <memory>
+#include <source_location>
 
-#include <myLibException/myLibException.h>
-#pragma comment(lib, "myLibException.lib")
+export module myLib.Future;
 
-namespace myLib {
+import myLib.myLibException;
+
+export namespace myLib {
 	enum class FutureState {
 		None,			// 初期状態
 		Not_Ready,		// Promise生成直後(Future未生成)
@@ -200,5 +202,3 @@ namespace myLib {
 		std::shared_ptr<FutureState> m_spState;
 	};
 }
-
-#endif

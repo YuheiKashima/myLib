@@ -1,8 +1,4 @@
-#ifndef _MCPUTIMER_
-#define _MCPUTIMER_
-
-#include <MemPtrHelper/MemPtrHelper.h>
-#pragma comment(lib, "MemPtrHelper.lib")
+Ôªømodule;
 
 #include <cmath>
 #include <numeric>
@@ -10,11 +6,15 @@
 #include <string>
 #include <sstream>
 #include <vector>
-
 #include <boost/circular_buffer.hpp>
 #include <boost/timer/timer.hpp>
+#include <memory>
 
-namespace myLib {
+export module myLib.CPUPerfCounter;
+
+import myLib.MemPtrHelper;
+
+export namespace myLib {
 	struct CPUTime {
 		CPUTime(double _wall, double _user, double _system) {
 			wall = _wall; user = _user; system = _system;
@@ -36,9 +36,9 @@ namespace myLib {
 		CPUPerfCounterInfo() {}
 		CPUPerfCounterInfo(const  TimerViewDuration _duration, const size_t _presition) :viewDuration(_duration), avaragePrecision(_presition) {
 		}
-		//èoóÕå`éÆ
+		//Âá∫ÂäõÂΩ¢Âºè
 		TimerViewDuration viewDuration = TimerViewDuration::ViewDuration_MilliSeconds;
-		//ïΩãœê∏ìx
+		//Âπ≥ÂùáÁ≤æÂ∫¶
 		size_t avaragePrecision = 0;
 	};
 
@@ -74,4 +74,3 @@ namespace myLib {
 		boost::circular_buffer<double> m_SystemTimeRecorder;
 	};
 }
-#endif

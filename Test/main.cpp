@@ -1,14 +1,12 @@
-#include <iostream>
+ï»¿#include <iostream>
 #include <memory>
 #include <tuple>
 
-#include "Node\Node.h"
-#pragma comment(lib, "Node.lib")
+#include <string>
 
-#include "ThreadPool\ThreadPool.h"
-#pragma comment(lib, "ThreadPool.lib")
+import myLib.Node;
 
-// ƒeƒXƒg—pƒm[ƒhƒNƒ‰ƒX
+// ãƒ†ã‚¹ãƒˆç”¨ãƒãƒ¼ãƒ‰ã‚¯ãƒ©ã‚¹
 class TestNode : public myLib::Node<std::tuple<int32_t, std::string>> {
 public:
 	TestNode(int32_t idx, const std::string& comment) : m_Idx(idx), m_Comment(comment) {}
@@ -30,19 +28,19 @@ public:
 int main() {
 	myLib::ThreadPool::Initalize(4);
 
-	// ƒm[ƒh¶¬
+	// ãƒãƒ¼ãƒ‰ç”Ÿæˆ
 	auto parent = std::make_shared<TestNode>(0, "parent");
 	auto child1 = std::make_shared<TestNode>(1, "child1");
 	auto child2 = std::make_shared<TestNode>(2, "child2");
 	auto child3 = std::make_shared<TestNode>(3, "child3");
 
-	// ƒm[ƒhÚ‘±
+	// ãƒãƒ¼ãƒ‰æ¥ç¶š
 	parent->ConnectChildNode(child1);
 	parent->ConnectChildNode(child2);
 	child1->ConnectChildNode(child3);
 	child2->ConnectChildNode(child3);
 
-	// ƒ^ƒXƒN“o˜^EÀs
+	// ã‚¿ã‚¹ã‚¯ç™»éŒ²ãƒ»å®Ÿè¡Œ
 	parent->RegisterTask();
 	myLib::ThreadPool::WaitForIdle();
 

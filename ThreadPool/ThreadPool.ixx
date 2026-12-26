@@ -1,16 +1,15 @@
-/**
+ï»¿/**
 
 	@file      ThreadPool.h
 	@brief
 	@details   ~
 	@author    Yuhei kashima
 	@date      27.02.2025
-	QlFhttps://zenn.dev/rita0222/articles/13953a5dfb9698
-	wjFƒŠƒAƒ‹ƒ^ƒCƒ€‚ÈƒXƒŒƒbƒh”•ÏX‚ğ‹Ö~i•K‚¸Ä‹N“®‚³‚¹‚éj
+	å‚è€ƒï¼šhttps://zenn.dev/rita0222/articles/13953a5dfb9698
+	æŒ‡é‡ï¼šãƒªã‚¢ãƒ«ã‚¿ã‚¤ãƒ ãªã‚¹ãƒ¬ãƒƒãƒ‰æ•°å¤‰æ›´ã‚’ç¦æ­¢ï¼ˆå¿…ãšå†èµ·å‹•ã•ã›ã‚‹ï¼‰
 **/
 
-#ifndef _THREADPOOL_
-#define _THREADPOOL_
+module;
 
 #include <atomic>
 #include <thread>
@@ -21,14 +20,15 @@
 #include <memory>
 #include <condition_variable>
 #include <map>
+#include <cstdint>
+#include <string>
 
-#include <Logger/Logger.h>
-#include <TimeStamp/TimeStamp.h>
+export module myLib.ThreadPool;
 
-#pragma comment(lib,"Logger.lib")
-#pragma comment(lib,"TimeStamp.lib")
+import myLib.Logger;
+import myLib.TimeStamp;
 
-namespace myLib {
+export namespace myLib {
 	/**
 
 		@class   ThreadPool
@@ -40,9 +40,9 @@ namespace myLib {
 	class ThreadPool :public std::enable_shared_from_this<ThreadPool> {
 	public:
 		enum class ThreadState {
-			Idle,       //!< ƒXƒŒƒbƒhƒv[ƒ‹‚ªƒAƒCƒhƒ‹ó‘Ô
-			Working,    //!< ƒXƒŒƒbƒhƒv[ƒ‹‚ªƒ^ƒXƒN‚ğˆ—’†
-			Terminated  //!< ƒXƒŒƒbƒhƒv[ƒ‹‚ªI—¹ó‘Ô
+			Idle,       //!< ã‚¹ãƒ¬ãƒƒãƒ‰ãƒ—ãƒ¼ãƒ«ãŒã‚¢ã‚¤ãƒ‰ãƒ«çŠ¶æ…‹
+			Working,    //!< ã‚¹ãƒ¬ãƒƒãƒ‰ãƒ—ãƒ¼ãƒ«ãŒã‚¿ã‚¹ã‚¯ã‚’å‡¦ç†ä¸­
+			Terminated  //!< ã‚¹ãƒ¬ãƒƒãƒ‰ãƒ—ãƒ¼ãƒ«ãŒçµ‚äº†çŠ¶æ…‹
 		};
 
 		ThreadPool();
@@ -108,11 +108,9 @@ namespace myLib {
 		static std::deque<std::shared_ptr<ThreadPool>> ms_GlobalTaskQ;
 		static std::mutex ms_Mutex;
 		static std::condition_variable ms_CondVariable;
-		//!< Å’áŒÀ‚Ì“®ì•Ûá‚·‚é‚½‚ß‚Ì•K—vƒXƒŒƒbƒh”
+		//!< æœ€ä½é™ã®å‹•ä½œä¿éšœã™ã‚‹ãŸã‚ã®å¿…è¦ã‚¹ãƒ¬ãƒƒãƒ‰æ•°
 		static const int32_t ms_MinimumRequirements;
-		//!< ƒXƒŒƒbƒhƒv[ƒ‹‚ÌƒfƒtƒHƒ‹ƒgƒXƒŒƒbƒh”
+		//!< ã‚¹ãƒ¬ãƒƒãƒ‰ãƒ—ãƒ¼ãƒ«ã®ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚¹ãƒ¬ãƒƒãƒ‰æ•°
 		static const int32_t ms_DefaultRequirements;
 	};
 }
-
-#endif // !_THREADPOOL@

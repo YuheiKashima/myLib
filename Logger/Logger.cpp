@@ -1,4 +1,17 @@
-#include "Logger.h"
+ï»¿module;
+
+#include <filesystem>
+#include <fstream>
+#include <functional>
+#include <format>
+#include <map>
+#include <mutex>
+#include <stdexcept>
+#include <string>
+
+module myLib.Logger;
+
+import myLib.TimeStamp;
 
 using namespace myLib;
 using namespace std;
@@ -18,8 +31,8 @@ recursive_mutex Logger::ms_LogMutex;
 
 /**
 	@fn    Open
-	@brief ƒƒOƒtƒ@ƒCƒ‹‚ğì¬A‹L˜^‚ğŠJn‚·‚é
-	@param _logFileName -Log_ì¬ƒƒOƒtƒ@ƒCƒ‹–¼_ì¬“ú.log
+	@brief ãƒ­ã‚°ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ä½œæˆã€è¨˜éŒ²ã‚’é–‹å§‹ã™ã‚‹
+	@param _logFileName -Log_ä½œæˆãƒ­ã‚°ãƒ•ã‚¡ã‚¤ãƒ«å_ä½œæˆæ—¥æ™‚.log
 **/
 void Logger::Open(const string _logFileName) {
 	ms_LogStream.close();

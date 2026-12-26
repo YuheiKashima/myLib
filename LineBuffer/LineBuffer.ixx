@@ -1,18 +1,21 @@
-#ifndef _LINEBUFFER_
-#define _LINEBUFFER_
+ï»¿module;
 
 #include <algorithm>
 #include <memory>
+#include <immintrin.h>
+#include <cmath>
+#include <cstdint>
+#include <cstring>
 
-#include <CPUSupportChecker/CPUSupportChecker.h>
-#pragma comment(lib, "CPUSupportChecker.lib")
+export module myLib.LineBuffer;
+
+import myLib.CPUSupportChecker;
 
 //AVX
-# include <immintrin.h>
-#define AVX_ALIEN_RANGE 32
+inline constexpr std::size_t AVX_ALIEN_RANGE = 32;
 
-namespace myLib {
-	//Ql:https://qiita.com/Gaccho/items/e936de237676120aa8a0
+export namespace myLib {
+	//å‚è€ƒ:https://qiita.com/Gaccho/items/e936de237676120aa8a0
 	template<typename T>
 	class LineBuffer_XY {
 	public:
@@ -56,9 +59,9 @@ namespace myLib {
 		operator T() const { return m_arr_ref[m_id_xy]; }
 
 	private:
-		//‚±‚±‚É2ŸŒ³”z—ñÅI“I‚È”z—ñ”Ô†‚ÉŒ©—§‚Ä‚½1ŸŒ³”z—ñ‚ÌÀ•W‚ª“ü‚é
+		//ã“ã“ã«2æ¬¡å…ƒé…åˆ—æœ€çµ‚çš„ãªé…åˆ—ç•ªå·ã«è¦‹ç«‹ã¦ãŸ1æ¬¡å…ƒé…åˆ—ã®åº§æ¨™ãŒå…¥ã‚‹
 		const size_t m_id_xy = 0;
-		//1ŸŒ³”z—ñ‚ÌQÆ(LineBuffer.t‚ÌQÆ)
+		//1æ¬¡å…ƒé…åˆ—ã®å‚ç…§(LineBuffer.tã®å‚ç…§)
 		const std::shared_ptr<T[]>& m_arr_ref;
 	};
 
@@ -66,7 +69,7 @@ namespace myLib {
 	class LineBuffer_X {
 	public:
 		constexpr LineBuffer_X<T>(const size_t _id, const std::shared_ptr<T[]>& _arr) : m_id_x(_id), m_arr_ref(_arr) {}
-		//(2‚Â–Ú‚Ì[])
+		//(2ã¤ç›®ã®[])
 		constexpr const LineBuffer_XY<T> operator[](const size_t _x) const {
 			const LineBuffer_XY<T> arr_xy(m_id_x + _x, m_arr_ref);
 			return arr_xy;
@@ -81,9 +84,9 @@ namespace myLib {
 		}
 
 	private:
-		//‚±‚±‚É‚Í2ŸŒ³”z—ñ‚Ìx²æ“ª‚ÉŒ©—§‚Ä‚½1ŸŒ³”z—ñ‚ÌÀ•W‚ª“ü‚é
+		//ã“ã“ã«ã¯2æ¬¡å…ƒé…åˆ—ã®xè»¸å…ˆé ­ã«è¦‹ç«‹ã¦ãŸ1æ¬¡å…ƒé…åˆ—ã®åº§æ¨™ãŒå…¥ã‚‹
 		const size_t m_id_x = 0;
-		//1ŸŒ³”z—ñ‚ÌQÆ(LineBuffer.t‚ÌQÆ)
+		//1æ¬¡å…ƒé…åˆ—ã®å‚ç…§(LineBuffer.tã®å‚ç…§)
 		const std::shared_ptr<T[]>& m_arr_ref;
 	};
 
@@ -91,7 +94,7 @@ namespace myLib {
 	class LineBuffer {
 	public:
 		LineBuffer<T>() {}
-		//x*y‚Ì1ŸŒ³”z—ñ‚ğ¶¬‚µ‚Ä‚·‚×‚Ä‚Ì”z—ñ‚ğvalue‚É‚·‚é
+		//x*yã®1æ¬¡å…ƒé…åˆ—ã‚’ç”Ÿæˆã—ã¦ã™ã¹ã¦ã®é…åˆ—ã‚’valueã«ã™ã‚‹
 		LineBuffer<T>(const size_t _y, const size_t _x, const T _value) {
 			create(_y, _x);
 			zeroclear();
@@ -107,13 +110,13 @@ namespace myLib {
 			memcpy_s(m_arr_real.get(), sizeof(T) * capacity(), _src.m_arr_real.get(), sizeof(T) * _src.capacity());
 		}
 
-		//x*y‚Ì1ŸŒ³”z—ñ‚ğ¶¬‚·‚é‚¾‚¯
+		//x*yã®1æ¬¡å…ƒé…åˆ—ã‚’ç”Ÿæˆã™ã‚‹ã ã‘
 		constexpr LineBuffer<T>(const size_t _y, const size_t _x) {
 			create(_y, _x);
 			zeroclear();
 		}
 
-		//2ŸŒ³”z—ñ‚ÉŒ©—§‚Ä‚½1ŸŒ³”z—ñ‚Ìx²‚Ìæ“ª‚ÌLineBuffer_X‚ğ“üè(1‚Â–Ú‚Ì[])
+		//2æ¬¡å…ƒé…åˆ—ã«è¦‹ç«‹ã¦ãŸ1æ¬¡å…ƒé…åˆ—ã®xè»¸ã®å…ˆé ­ã®LineBuffer_Xã‚’å…¥æ‰‹(1ã¤ç›®ã®[])
 		constexpr const LineBuffer_X<T> operator[](const size_t _y) const {
 			LineBuffer_X<T> arr_x(_y * capacityX(), m_arr_real);
 			return arr_x;
@@ -228,7 +231,7 @@ namespace myLib {
 		}
 
 		void avx_add(LineBuffer<float>& _add) {
-			const size_t processFrames = std::min BOOST_PREVENT_MACRO_SUBSTITUTION(this->capacityX(), _add.capacityX());
+			const size_t processFrames = (std::min)(this->capacityX(), _add.capacityX());
 			const size_t avxForAdd = sizeof(__m256) / sizeof(float);
 
 			for (int32_t chan = 0; chan < sizeY(); ++chan) {
@@ -245,7 +248,7 @@ namespace myLib {
 		}
 
 		void sequential_add(LineBuffer<float>& _add) {
-			const size_t processFrames = std::min BOOST_PREVENT_MACRO_SUBSTITUTION(this->sizeX(), _add.sizeX());
+			const size_t processFrames = (std::min)(this->sizeX(), _add.sizeX());
 
 			for (int32_t chan = 0; chan < sizeY(); ++chan) {
 				float* ptrThis = &at(chan).front();
@@ -285,7 +288,7 @@ namespace myLib {
 		void sequential_abs() {
 			float* ptrThis = get();
 			for (int32_t i = 0; i < capacity(); ++i) {
-				*ptrThis = std::fabsf(*ptrThis++);
+				*ptrThis = std::fabs(*ptrThis++);
 			}
 		}
 
@@ -298,6 +301,4 @@ namespace myLib {
 		size_t m_Size_x = 0, m_Size_y = 0, m_Capacity_x = 0;
 	};
 };
-//—v‘f”Ô†’Tõ®((y*m_Size_x)+x)
-
-#endif
+//è¦ç´ ç•ªå·æ¢ç´¢å¼((y*m_Size_x)+x)

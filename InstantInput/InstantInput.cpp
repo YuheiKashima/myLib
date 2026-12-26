@@ -1,4 +1,11 @@
-#include "InstantInput.h"
+﻿module;
+
+#include <Windows.h>
+#include <algorithm>
+#include <array>
+#include <iostream>
+
+module myLib.InstantInput;
 
 using namespace myLib;
 using namespace std;

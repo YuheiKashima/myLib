@@ -1,13 +1,16 @@
-#ifndef _TIMESTAMP_
-#define _TIMESTAMP_
+﻿module;
 
 #include <string>
 #include <chrono>
 #include <sstream>
 #include <iomanip>
 #include <format>
+#include <stdexcept>
+#include <typeinfo>
 
-namespace myLib {
+export module myLib.TimeStamp;
+
+export namespace myLib {
 	using timestamp = std::chrono::system_clock::time_point;
 	using milliseconds = std::chrono::milliseconds;
 	using microseconds = std::chrono::microseconds;
@@ -50,5 +53,3 @@ namespace myLib {
 		}
 	};
 };
-
-#endif

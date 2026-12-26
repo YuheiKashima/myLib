@@ -1,18 +1,19 @@
-#ifndef _MSTDPTRHELPER_
-#define _MSTDPTRHELPER_
+ï»¿module;
 
 #include <memory>
 
-/*ƒvƒ‰ƒCƒx[ƒg‚ÈƒRƒ“ƒXƒgƒ‰ƒNƒ^AƒfƒXƒgƒ‰ƒNƒ^‚ÌƒNƒ‰ƒX‚ðshared_ptr‚Ömake_shared‚Í‚Å‚«‚È‚¢
-(friend‚³‚ê‚½ƒNƒ‰ƒX‚©‚ç‚àfriendClass->shared_ptr->¶¬ƒNƒ‰ƒX‚Ì‡‚ÅƒAƒNƒZƒX‚ª”­¶‚·‚é‚½‚ß•s‰Â)
-‰ðŒˆ
-ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ªŒ©‚¦‚Ä‚¢‚é‚Æ‚±‚ë‚É•â•ƒIƒuƒWƒFƒNƒg‚ð’è‹`‚µ‚»‚ê‚ðmakeshared‚µ‚½Œã•â•ƒIƒuƒWƒFƒNƒg“à‚Ì
-Žg—pƒIƒuƒWƒFƒNƒg‚Ö‚Ìshared_ptr‚ðì¬
-¨–Ú“IƒNƒ‰ƒX(T)‚ðŒp³‚µ‚½•â•ƒIƒuƒWƒFƒNƒg(entry)‚ð–Ú“IƒNƒ‰ƒX‚Éƒ|ƒŠƒ‚[ƒt‚³‚¹“n‚·B
-ƒfƒƒŠƒbƒg
-ƒAƒƒP[ƒgƒƒ‚ƒŠ‚ªStdPtrHelper::entry+<T>‚Ì—Ê‚É‚È‚é
+export module myLib.MemPtrHelper;
+
+/*ãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆãªã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã€ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã®ã‚¯ãƒ©ã‚¹ã‚’shared_ptrã¸make_sharedã¯ã§ããªã„
+(friendã•ã‚ŒãŸã‚¯ãƒ©ã‚¹ã‹ã‚‰ã‚‚friendClass->shared_ptr->ç”Ÿæˆã‚¯ãƒ©ã‚¹ã®é †ã§ã‚¢ã‚¯ã‚»ã‚¹ãŒç™ºç”Ÿã™ã‚‹ãŸã‚ä¸å¯)
+è§£æ±º
+ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ãŒè¦‹ãˆã¦ã„ã‚‹ã¨ã“ã‚ã«è£œåŠ©ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’å®šç¾©ã—ãã‚Œã‚’makesharedã—ãŸå¾Œè£œåŠ©ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆå†…ã®
+ä½¿ç”¨ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¸ã®shared_ptrã‚’ä½œæˆ
+â†’ç›®çš„ã‚¯ãƒ©ã‚¹(T)ã‚’ç¶™æ‰¿ã—ãŸè£œåŠ©ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ(entry)ã‚’ç›®çš„ã‚¯ãƒ©ã‚¹ã«ãƒãƒªãƒ¢ãƒ¼ãƒ•ã•ã›æ¸¡ã™ã€‚
+ãƒ‡ãƒ¡ãƒªãƒƒãƒˆ
+ã‚¢ãƒ­ã‚±ãƒ¼ãƒˆãƒ¡ãƒ¢ãƒªãŒStdPtrHelper::entry+<T>ã®é‡ã«ãªã‚‹
 */
-namespace myLib {
+export namespace myLib {
 	template<typename T>
 	class MemPtrHelper {
 		friend T;
@@ -38,4 +39,3 @@ namespace myLib {
 		}
 	};
 };
-#endif
